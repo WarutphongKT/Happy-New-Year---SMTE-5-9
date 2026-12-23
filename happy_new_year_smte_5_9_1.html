@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year — SMTE 5/9</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg-photo-opacity: 0.72;
+      --bg-photo-brightness: 1.05;
+      --bg-photo-blur: 1px;
+      --overlay-darkness: 0.28;
+      --kb-duration: 7.5s;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 25%, #13294b 0%, #0a1630 55%, #050c1f 100%);
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* ------------------------------------------------------------------
+       1. VINTAGE 35MM FILMSTRIP WALL & ZOOM-SPOTLIGHT BACKGROUND LAYER
+    ------------------------------------------------------------------ */
+    #bg-stage {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      overflow: hidden;
+      background: #071226;
+    }
+
+    #wall-grid {
+      position: absolute;
+      inset: -10px 0;
+      width: 100%;
+      height: calc(100% + 20px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 0;
+      opacity: calc(var(--bg-photo-opacity) * 0.85);
+      filter: blur(var(--bg-photo-blur)) brightness(calc(var(--bg-photo-brightness) * 0.9)) sepia(0.14) contrast(1.04);
+      transition: opacity 0.6s ease, filter 0.3s ease;
+    }
+
+    .film-row {
+      position: relative;
+      flex: 1 1 0;
+      min-height: 0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      background: rgba(5, 10, 22, 0.82);
+      border-top: 1px solid rgba(226, 232, 240, 0.14);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.14);
+      box-shadow: inset 0 10px 20px rgba(0, 0, 0, 0.55), inset 0 -10px 20px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Classic 35mm sprocket holes along top and bottom of each filmstrip */
+    .film-row::before,
+    .film-row::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 7px;
+      z-index: 2;
+      pointer-events: none;
+      background-image: repeating-linear-gradient(
+        90deg,
+        transparent 0px,
+        transparent 8px,
+        rgba(226, 232, 240, 0.24) 8px,
+        rgba(226, 232, 240, 0.24) 18px,
+        transparent 18px,
+        transparent 28px
+      );
+      opacity: 0.72;
+    }
+    .film-row::before {
+      top: 2px;
+    }
+    .film-row::after {
+      bottom: 2px;
+    }
+
+    .film-track {
+      display: flex;
+      align-items: center;
+      height: 100%;
+      width: max-content;
+      gap: 10px;
+      padding: 12px 5px;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+      animation: filmScrollLeft 165s linear infinite;
+    }
+
+    .film-row.reverse .film-track {
+      animation-name: filmScrollRight;
+      animation-duration: 185s;
+    }
+
+    .film-row.slow .film-track {
+      animation-duration: 215s;
+    }
+
+    @keyframes filmScrollLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes filmScrollRight {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+
+    .wall-tile {
+      position: relative;
+      height: 100%;
+      aspect-ratio: 4 / 3;
+      flex: 0 0 auto;
+      border-radius: 5px;
+      overflow: hidden;
+      background: rgba(19, 41, 75, 0.65);
+      border: 1px solid rgba(226, 232, 240, 0.22);
+      box-shadow: 0 4px 16px rgba(2, 6, 23, 0.6);
+      transition: transform 0.5s ease, opacity 0.5s ease, border-color 0.5s ease;
+    }
+
+    .wall-tile img,
+    .wall-tile video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* Vintage film frame number & stock label */
+    .film-meta {
+      position: absolute;
+      bottom: 2px;
+      left: 4px;
+      right: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Courier New', monospace;
+      font-size: 7px;
+      letter-spacing: 0.12em;
+      color: rgba(254, 243, 199, 0.78);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .wall-tile.tile-out {
+      opacity: 0.2;
+      transform: scale(0.95);
+      border-color: rgba(253, 230, 138, 0.85);
+    }
+
+    /* Subtle animated vintage film grain overlay */
+    #film-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.085;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+    }
+
+    /* Zoomed-in Spotlight Card that flies out from its tile and returns back */
+    #spotlight-card {
+      position: fixed;
+      z-index: 1;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      border-radius: 12px;
+      background: #071226;
+      border: 1px solid rgba(224, 242, 254, 0.35);
+      box-shadow: 0 24px 64px rgba(2, 6, 23, 0.8), 0 0 36px rgba(186, 230, 253, 0.25);
+      will-change: left, top, width, height, opacity, border-radius;
+      transform-origin: center center;
+    }
+
+    #spotlight-card.animating {
+      transition:
+        left 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        top 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        width 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        height 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        border-radius 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.5s ease,
+        box-shadow 0.9s ease;
+    }
+
+    #spotlight-card.expanded {
+      opacity: var(--bg-photo-opacity);
+    }
+
+    #spotlight-media-img,
+    #spotlight-media-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: blur(var(--bg-photo-blur)) brightness(var(--bg-photo-brightness)) contrast(1.03) saturate(1.05);
+      display: none;
+      will-change: transform;
+      transform: scale(1);
+    }
+
+    #spotlight-media-img.visible,
+    #spotlight-media-video.visible {
+      display: block;
+    }
+
+    /* Cinematic Ken Burns motion while spotlight photo/video is displayed */
+    #spotlight-media-img.kb-zoom-in,
+    #spotlight-media-video.kb-zoom-in {
+      animation: kbZoomIn var(--kb-duration) ease-in-out forwards;
+    }
+    #spotlight-media-img.kb-zoom-out,
+    #spotlight-media-video.kb-zoom-out {
+      animation: kbZoomOut var(--kb-duration) ease-in-out forwards;
+    }
+    #spotlight-media-img.kb-pan-left,
+    #spotlight-media-video.kb-pan-left {
+      animation: kbPanLeft var(--kb-duration) ease-in-out forwards;
+    }
+    #spotlight-media-img.kb-pan-right,
+    #spotlight-media-video.kb-pan-right {
+      animation: kbPanRight var(--kb-duration) ease-in-out forwards;
+    }
+
+    @keyframes kbZoomIn {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      100% { transform: scale(1.12) translate3d(-1%, -1%, 0); }
+    }
+    @keyframes kbZoomOut {
+      0% { transform: scale(1.12) translate3d(1%, 1%, 0); }
+      100% { transform: scale(1.02) translate3d(0, 0, 0); }
+    }
+    @keyframes kbPanLeft {
+      0% { transform: scale(1.09) translate3d(2.5%, 0, 0); }
+      100% { transform: scale(1.09) translate3d(-2.5%, -0.5%, 0); }
+    }
+    @keyframes kbPanRight {
+      0% { transform: scale(1.09) translate3d(-2.5%, 0, 0); }
+      100% { transform: scale(1.09) translate3d(2.5%, -0.5%, 0); }
+    }
+
+    /* Gentle Translucent Midnight-Blue Overlay (Adjustable) */
+    #vignette-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(
+          ellipse at 50% 50%,
+          rgba(10, 20, 48, calc(var(--overlay-darkness) * 0.43)) 0%,
+          rgba(8, 16, 40, calc(var(--overlay-darkness) * 1.15)) 72%,
+          rgba(8, 16, 40, calc(var(--overlay-darkness) * 1.5)) 100%
+        );
+      transition: background 0.25s ease;
+    }
+
+    /* ------------------------------------------------------------------
+       2. ATMOSPHERIC CANVAS (Stars, Shooting Stars, Snow, Fireworks, Confetti)
+    ------------------------------------------------------------------ */
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* ------------------------------------------------------------------
+       3. FOREGROUND CENTERPIECE (Crisp Readability over Bright Photos)
+    ------------------------------------------------------------------ */
+    #centerpiece {
+      position: fixed;
+      inset: 0;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem;
+      pointer-events: none;
+    }
+
+    /* Soft localized glow strictly behind typography so text pops cleanly */
+    .text-backdrop {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 2.5rem;
+    }
+    .text-backdrop::before {
+      content: '';
+      position: absolute;
+      inset: -18px -32px;
+      z-index: -1;
+      border-radius: 9999px;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(8, 16, 40, 0.42) 0%,
+        rgba(8, 16, 40, 0.16) 52%,
+        transparent 76%
+      );
+      filter: blur(18px);
+      pointer-events: none;
+    }
+
+    .title-shimmer {
+      font-family: 'Cinzel', 'Playfair Display', serif;
+      background: linear-gradient(
+        112deg,
+        #e2e8f0 6%,
+        #ffffff 28%,
+        #e0f2fe 46%,
+        #ffffff 62%,
+        #cbd5e1 82%,
+        #ffffff 100%
+      );
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmer 7s linear infinite;
+      filter:
+        drop-shadow(0 2px 6px rgba(4, 10, 26, 0.85))
+        drop-shadow(0 6px 24px rgba(4, 10, 26, 0.72))
+        drop-shadow(0 0 28px rgba(186, 230, 253, 0.45));
+      letter-spacing: 0.14em;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 240% center; }
+    }
+
+    .subheading {
+      font-family: 'Montserrat', sans-serif;
+      letter-spacing: 0.42em;
+      text-shadow:
+        0 2px 6px rgba(4, 10, 26, 0.9),
+        0 4px 18px rgba(4, 10, 26, 0.75),
+        0 0 20px rgba(186, 230, 253, 0.55);
+    }
+
+    .wish-line {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      text-shadow:
+        0 2px 6px rgba(4, 10, 26, 0.95),
+        0 4px 18px rgba(4, 10, 26, 0.85),
+        0 0 22px rgba(8, 16, 40, 0.65);
+    }
+
+    .wish-out {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+
+    @keyframes starPulse {
+      0%, 100% { opacity: 0.7; transform: scale(0.92) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.12) rotate(12deg); }
+    }
+    .star-pulse {
+      animation: starPulse 3.6s ease-in-out infinite;
+      filter: drop-shadow(0 2px 10px rgba(4, 10, 26, 0.8));
+    }
+
+    /* ------------------------------------------------------------------
+       4. FLOATING MINIMAL GLASSMORPHIC CONTROLS
+    ------------------------------------------------------------------ */
+    .glass-bar {
+      background: rgba(9, 20, 44, 0.56);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(226, 232, 240, 0.28);
+      box-shadow: 0 12px 36px rgba(2, 6, 23, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    #controls-wrapper {
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    #controls-wrapper.idle {
+      opacity: 0.28;
+    }
+
+    #controls-wrapper.idle:hover,
+    #controls-wrapper.settings-open {
+      opacity: 1 !important;
+    }
+
+    .ctrl-btn {
+      transition: all 0.2s ease;
+    }
+    .ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+    .ctrl-btn:active {
+      transform: scale(0.92);
+    }
+
+    input[type='range'].glass-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(226, 232, 240, 0.26);
+      outline: none;
+    }
+    input[type='range'].glass-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      border: 2px solid #091833;
+      box-shadow: 0 0 10px rgba(186, 230, 253, 0.8);
+      cursor: pointer;
+    }
+    input[type='range'].glass-slider::-moz-range-thumb {
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      border: 2px solid #091833;
+      box-shadow: 0 0 10px rgba(186, 230, 253, 0.8);
+      cursor: pointer;
+    }
+
+    #settings-popover {
+      transform-origin: bottom center;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    #settings-popover.closed {
+      opacity: 0;
+      transform: translateY(10px) scale(0.96);
+      pointer-events: none;
+    }
+
+    .preset-chip {
+      transition: all 0.2s ease;
+    }
+    .preset-chip.active {
+      background: rgba(186, 230, 253, 0.28);
+      border-color: rgba(186, 230, 253, 0.85);
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(186, 230, 253, 0.35);
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. FULL-BLEED PHOTO WALL + ZOOM SPOTLIGHT -->
+  <div id="bg-stage" aria-hidden="true">
+    <div id="wall-grid"></div>
+    <div id="spotlight-card">
+      <img id="spotlight-media-img" alt="" />
+      <video id="spotlight-media-video" muted playsinline preload="auto"></video>
+    </div>
+  </div>
+
+  <!-- Vintage Film Grain & Gentle Translucent Midnight-Blue Overlay -->
+  <div id="film-grain" aria-hidden="true"></div>
+  <div id="vignette-overlay"></div>
+
+  <!-- 2. ATMOSPHERIC CANVAS (Stars, Shooting Stars, Snow, Fireworks, Confetti) -->
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- 3. FOREGROUND CENTERPIECE -->
+  <main id="centerpiece">
+    <div class="text-backdrop">
+      <!-- Top Sparkle -->
+      <svg class="w-5 h-5 sm:w-6 sm:h-6 text-sky-100 mb-3 sm:mb-4 star-pulse" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 1.5l1.95 7.55L21.5 11l-7.55 1.95L12 20.5l-1.95-7.55L2.5 11l7.55-1.95L12 1.5z" />
+      </svg>
+
+      <!-- Main Heading -->
+      <h1 class="title-shimmer text-4xl sm:text-6xl md:text-7xl lg:text-[5.2rem] font-semibold uppercase leading-[1.12] px-2">
+        Happy New Year
+      </h1>
+
+      <!-- Decorative Divider + Subheading -->
+      <div class="flex items-center justify-center gap-3 sm:gap-5 mt-4 sm:mt-5">
+        <span class="h-[1px] w-10 sm:w-20 bg-gradient-to-r from-transparent via-sky-100/80 to-white"></span>
+        <span class="subheading text-base sm:text-xl md:text-2xl font-medium uppercase text-white">
+          SMTE 5/9
+        </span>
+        <span class="h-[1px] w-10 sm:w-20 bg-gradient-to-l from-transparent via-sky-100/80 to-white"></span>
+      </div>
+
+      <!-- Rotating Non-Repeating English Wish -->
+      <p
+        id="wish-text"
+        class="wish-line mt-6 sm:mt-8 text-xl sm:text-2xl md:text-[1.85rem] text-white max-w-2xl leading-relaxed px-4"
+      >
+        “May this year bring endless joy and bright memories.”
+      </p>
+
+      <!-- Subtle hint -->
+      <span class="mt-7 text-[10px] sm:text-[11px] tracking-[0.28em] uppercase text-white/65" style="text-shadow: 0 1px 6px rgba(0,0,0,0.85);">
+        Click anywhere for fireworks
+      </span>
+    </div>
+  </main>
+
+  <!-- 4. MINIMAL FLOATING GLASSMORPHIC CONTROLS -->
+  <div
+    id="controls-wrapper"
+    class="fixed bottom-4 sm:bottom-6 inset-x-0 z-20 flex flex-col items-center px-3 pointer-events-none"
+  >
+    <!-- Settings Popover -->
+    <div
+      id="settings-popover"
+      class="closed pointer-events-auto glass-bar w-72 sm:w-80 rounded-2xl p-4 mb-3 text-slate-100 flex flex-col gap-3.5"
+    >
+      <div class="flex items-center justify-between border-b border-white/15 pb-2">
+        <span class="text-xs font-medium uppercase tracking-[0.2em] text-sky-100">Display Settings</span>
+        <button id="btn-close-settings" class="text-slate-200 hover:text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Slide Speed (1s - 20s, step 0.5s, default 5.0s) -->
+      <div class="flex flex-col gap-1.5 pb-1 border-b border-white/10">
+        <div class="flex justify-between text-xs text-slate-100">
+          <span>Slide Speed</span>
+          <span id="val-speed" class="text-sky-200 font-medium">5.0s / slide</span>
+        </div>
+        <input id="slider-speed" type="range" min="1" max="20" step="0.5" value="5" class="glass-slider" />
+        <div class="grid grid-cols-5 gap-1.5 pt-1">
+          <button type="button" data-speed="2" class="preset-chip text-[11px] py-1 rounded-lg bg-white/10 border border-white/15 text-slate-200 hover:bg-white/20">2s</button>
+          <button type="button" data-speed="4" class="preset-chip text-[11px] py-1 rounded-lg bg-white/10 border border-white/15 text-slate-200 hover:bg-white/20">4s</button>
+          <button type="button" data-speed="6" class="preset-chip text-[11px] py-1 rounded-lg bg-white/10 border border-white/15 text-slate-200 hover:bg-white/20">6s</button>
+          <button type="button" data-speed="10" class="preset-chip text-[11px] py-1 rounded-lg bg-white/10 border border-white/15 text-slate-200 hover:bg-white/20">10s</button>
+          <button type="button" data-speed="15" class="preset-chip text-[11px] py-1 rounded-lg bg-white/10 border border-white/15 text-slate-200 hover:bg-white/20">15s</button>
+        </div>
+      </div>
+
+      <!-- Photo Opacity (0% - 100%, default 72%) -->
+      <div class="flex flex-col gap-1">
+        <div class="flex justify-between text-xs text-slate-100">
+          <span>Photo Opacity</span>
+          <span id="val-opacity" class="text-sky-200 font-medium">72%</span>
+        </div>
+        <input id="slider-opacity" type="range" min="0" max="100" value="72" class="glass-slider" />
+      </div>
+
+      <!-- Photo Brightness (50% - 150%, default 105%) -->
+      <div class="flex flex-col gap-1">
+        <div class="flex justify-between text-xs text-slate-100">
+          <span>Photo Brightness</span>
+          <span id="val-brightness" class="text-sky-200 font-medium">105%</span>
+        </div>
+        <input id="slider-brightness" type="range" min="50" max="150" value="105" class="glass-slider" />
+      </div>
+
+      <!-- Photo Blur (0px - 12px, default 1px) -->
+      <div class="flex flex-col gap-1">
+        <div class="flex justify-between text-xs text-slate-100">
+          <span>Photo Blur</span>
+          <span id="val-blur" class="text-sky-200 font-medium">1px</span>
+        </div>
+        <input id="slider-blur" type="range" min="0" max="12" step="0.5" value="1" class="glass-slider" />
+      </div>
+
+      <!-- Overlay Darkness (0% - 80%, default 28%) -->
+      <div class="flex flex-col gap-1">
+        <div class="flex justify-between text-xs text-slate-100">
+          <span>Overlay Darkness</span>
+          <span id="val-darkness" class="text-sky-200 font-medium">28%</span>
+        </div>
+        <input id="slider-darkness" type="range" min="0" max="80" value="28" class="glass-slider" />
+      </div>
+
+      <!-- Effect Toggles -->
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button id="toggle-fw" class="text-[11px] py-1.5 rounded-lg bg-white/15 border border-sky-200/45 text-white transition">
+          Fireworks: ON
+        </button>
+        <button id="toggle-confetti" class="text-[11px] py-1.5 rounded-lg bg-white/15 border border-sky-200/45 text-white transition">
+          Confetti: ON
+        </button>
+        <button id="toggle-snow" class="text-[11px] py-1.5 rounded-lg bg-white/15 border border-sky-200/45 text-white transition">
+          Snow: ON
+        </button>
+        <button id="toggle-stars" class="text-[11px] py-1.5 rounded-lg bg-white/15 border border-sky-200/45 text-white transition">
+          Stars: ON
+        </button>
+      </div>
+
+      <!-- Google Apps Script Sync -->
+      <div class="flex flex-col gap-1.5 pt-2 border-t border-white/10">
+        <div class="flex justify-between text-xs text-slate-100">
+          <span>Drive Web App URL</span>
+          <span id="drive-sync-status" class="text-[10px] text-sky-200/80">Static (49)</span>
+        </div>
+        <div class="flex gap-1.5">
+          <input
+            id="input-script-url"
+            type="text"
+            placeholder="https://script.google.com/macros/s/.../exec"
+            class="flex-1 min-w-0 px-2.5 py-1.5 rounded-lg bg-white/10 border border-white/15 text-[11px] text-white placeholder:text-slate-400 outline-none focus:border-sky-300/70"
+          />
+          <button
+            id="btn-sync-drive"
+            type="button"
+            class="px-3 py-1.5 rounded-lg bg-sky-400/25 hover:bg-sky-400/40 border border-sky-200/45 text-[11px] text-white font-medium transition shrink-0"
+          >
+            Sync
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Minimal Floating Control Bar -->
+    <div class="pointer-events-auto glass-bar relative rounded-full px-3 sm:px-4 py-2 flex items-center gap-1.5 sm:gap-2 overflow-hidden">
+      <button id="btn-prev" class="ctrl-btn p-1.5 sm:p-2 rounded-full text-slate-100" title="Previous (←)">
+        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+      </button>
+      <button id="btn-play" class="ctrl-btn p-2 rounded-full bg-white/10 border border-white/25 text-white" title="Play / Pause (Space)">
+        <i id="icon-play" data-lucide="pause" class="w-4 h-4"></i>
+      </button>
+      <button id="btn-next" class="ctrl-btn p-1.5 sm:p-2 rounded-full text-slate-100" title="Next (→)">
+        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+      </button>
+
+      <span class="h-4 w-[1px] bg-white/20 mx-0.5"></span>
+
+      <!-- Inline Speed Controls -->
+      <div class="flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-white/5 border border-white/15">
+        <button id="btn-speed-slower" class="ctrl-btn w-6 h-6 rounded-full flex items-center justify-center text-slate-200 text-sm leading-none" title="Slower (-)">−</button>
+        <button id="btn-speed-pill" class="px-1.5 text-[11px] font-medium text-sky-100 tabular-nums hover:text-white" title="Click to cycle speed">5.0s</button>
+        <button id="btn-speed-faster" class="ctrl-btn w-6 h-6 rounded-full flex items-center justify-center text-slate-200 text-sm leading-none" title="Faster (+)">+</button>
+      </div>
+
+      <span class="h-4 w-[1px] bg-white/20 mx-0.5 hidden sm:inline-block"></span>
+
+      <span id="counter" class="text-[11px] tracking-wider text-sky-100/90 tabular-nums px-1 hidden sm:inline-block">1 / 49</span>
+
+      <span class="h-4 w-[1px] bg-white/20 mx-0.5"></span>
+
+      <button id="btn-settings" class="ctrl-btn p-1.5 sm:p-2 rounded-full text-slate-100" title="Display Settings">
+        <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+      </button>
+
+      <label for="local-file-input" class="ctrl-btn p-1.5 sm:p-2 rounded-full text-slate-100 cursor-pointer" title="Add local photos / videos">
+        <i data-lucide="image-plus" class="w-4 h-4"></i>
+      </label>
+      <input id="local-file-input" type="file" accept="image/*,video/*" multiple class="hidden" />
+
+      <button id="btn-fullscreen" class="ctrl-btn p-1.5 sm:p-2 rounded-full text-slate-100" title="Fullscreen (F)">
+        <i id="icon-fs" data-lucide="maximize" class="w-4 h-4"></i>
+      </button>
+
+      <!-- Progress Bar -->
+      <div class="absolute bottom-0 left-0 right-0 h-[2px] bg-white/10">
+        <div id="progress-bar" class="h-full bg-gradient-to-r from-sky-300 via-white to-sky-200 origin-left" style="transform: scaleX(0);"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Message -->
+  <div
+    id="toast"
+    class="fixed top-5 right-5 z-50 glass-bar px-4 py-1.5 rounded-full text-[11px] tracking-wider text-sky-100 opacity-0 pointer-events-none transition-opacity duration-300"
+  ></div>
+
+  <script>
+    // =========================================================================
+    // 1. GOOGLE DRIVE IMAGE IDs (with 3-tier URL fallback & Apps Script Sync)
+    // =========================================================================
+    // วางลิงก์ Web App URL จาก Google Apps Script ที่นี่ได้โดยตรง (หรือวางผ่านเมนู Settings)
+    const DEFAULT_APPS_SCRIPT_URL = '';
+
+    const driveIds = [
+      '1YAQAj64EIyjYjUUCYA9nMTqLc7V_E7AU',
+      '1XG8u5dSc180MGC4GvzqkEaK0x6UwCmc0',
+      '11mQNdzQcI1lQa5iJOvinmJdFHGg2HniD',
+      '1oQydQ5-dBt3tDJyIKT1WPasRvz1Rlvrl',
+      '1L7hW8CFF6R_WHsYyNbZzEpNGFnxm6L3Y',
+      '1nyMf0IKB7KXXzgZgLeD84O_HydW315Mq',
+      '1xFTf0Uy1c6P_javHE88dd4NIRN8CPX6K',
+      '1ZCkaJ54DimoVCVsPcYASehGk-epaaq1I',
+      '1ayaHBywoIHMqLkuFARJIOY56ycAWvEPI',
+      '10SpCzG3wRRMujRe8S51QifcqIFp5qRI-',
+      '10oG8xUkr2hP88D8YYHJvjVJ6wKcEk79P',
+      '1t7jqe1dUJEqWv3DbFg5QaJxRS-tHc3Va',
+      '1qfjNwlUbdRWmvfFuLGW9dFOCGtVq3Y9K',
+      '12H-iCJ5kSTT-FX8g10L2cxeUj8tt0GL9',
+      '1_qA8mVaP6y1Klat00gDYh9FQJ4TkmL1L',
+      '1XX93bVeYX7jcz5-U7iqVqSa1VZyYwm2U',
+      '10pBA4eBbiSNl5fpwzW-ikFqVc7HnNJwc',
+      '1byWdZUex-kFBGOqCctNo3trCRG4bpN6u',
+      '1LumOawUA8kL_HwoTBKr4SR0fcSBscAeF',
+      '1SF5gf-kXI7v1qI2Ggjf2n_R6GEe2GIQI',
+      '1XroBUVELxseMAZiHuP-F-oNqmfj2-7Ie',
+      '10JOL_X6AG0HpVWZUoWAdcwUSlv-Iao7X',
+      '1Z51c6MsDpJ4O9_5EBQVdMb-RJwvZWvvZ',
+      '1IF1MH7-UoK3bISmk8Udh1cGz0OLOrmxs',
+      '1D7VOCWXhjY1j1p8PhPKYLJSygvkl7Pmt',
+      '14Ki5HNCyoeb97RBxiYKYnPTaj4cRTdjs',
+      '1OJLq8dsTTF1k6vkN-Kt3g4hQqD8SeBbT',
+      '1BTnm8OfRJh1u3ISzhxjx3YV9sk-ERE8G',
+      '1AAYTtg6Ce6ZzbKny4s_NxOVB7RIRWwhL',
+      '1vpRNy6DemoOlxkxjSJTpAZFEuH43O_wi',
+      '1FRRd40-9llESwxEY9RxQNb9n6S1CnHLO',
+      '1W0LPf6Es1aEHhheccgphsBBwNZQ2aN1u',
+      '1GanaEiEU68dY8XN2afcro4e4PnG9JCCm',
+      '1AO2jCNYmIX5nu_h9JaL0plWTvqsetIN4',
+      '1VY1VY9vsyfR-JKSrA15XiPV4ZAtJmtQ0',
+      '1G-CIPYDWy06wWf9x9TkGwax8IW5RmKE2',
+      '1TNSAAO05wx02Vr8hoH1PxvDVeQXGKZwF',
+      '1ultsI-Qq7IEmR9tyiRWbii-89WW3auh2',
+      '1MiHHHVQ0Z3f4lF28q66gOYYvbpNOA92_',
+      '10HzW5ywBYQwHb4NhRH9G0L7TMbKhUoM9',
+      '1jdyU972rOxaxgQiS388rjDxujqIfwjnC',
+      '1ljPfK66ai9ic3ygsex2eSt5RgNNlW03n',
+      '1c2D59NLVzoozVm8zvJL1hFKb0rAoQ704',
+      '1Ug5LpzXVa4nII5WEUAdje5yNgGRj_825',
+      '1ImAIXYqsXWhd6UdkEcrPVfBZwuNsiLYY',
+      '1yEm2oU2lkGuackURZ52sOJZALNkgjJ1N',
+      '1htnknwkKwZ_PQHhaHE0SIGQG6okyHLJk',
+      '1_bWR_4YFef6PmrzWrTIfSkCPdkYE3xYE',
+      '1z2WP9Mznp-uYgHJsumivWF83iNQqwJue'
+    ];
+
+    function makeDriveSlide(id) {
+      return {
+        id,
+        urls: [
+          `https://lh3.googleusercontent.com/d/${id}=w1920`,
+          `https://drive.google.com/thumbnail?id=${id}&sz=w1920`,
+          `https://drive.google.com/uc?export=view&id=${id}`
+        ],
+        thumbUrls: [
+          `https://drive.google.com/thumbnail?id=${id}&sz=w400`,
+          `https://lh3.googleusercontent.com/d/${id}=w400`,
+          `https://drive.google.com/uc?export=view&id=${id}`
+        ],
+        isLocal: false,
+        type: 'image'
+      };
+    }
+
+    let slides = driveIds.map(makeDriveSlide);
+
+    async function syncDriveFromAppsScript(url, notify = true) {
+      const cleanUrl = (url || '').trim();
+      const statusEl = document.getElementById('drive-sync-status');
+      if (!cleanUrl) return;
+
+      if (statusEl) statusEl.textContent = 'Loading...';
+      try {
+        const res = await fetch(cleanUrl);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const files = Array.isArray(data) ? data : (data.files || []);
+        const validIds = files.map((f) => (typeof f === 'string' ? f : f.id)).filter(Boolean);
+
+        if (!validIds.length) throw new Error('No images found');
+
+        const localSlides = slides.filter((s) => s.isLocal);
+        slides = [...shuffle(validIds.map(makeDriveSlide)), ...localSlides];
+        buildWallGrid();
+        slideQueue = shuffle(slides.map((_, i) => i));
+        showSlide(slideQueue.shift(), false);
+
+        localStorage.setItem('smte_apps_script_url', cleanUrl);
+        if (statusEl) statusEl.textContent = `Synced (${slides.length})`;
+        if (notify) showToast(`Loaded ${validIds.length} photos from Drive!`);
+      } catch (err) {
+        if (statusEl) statusEl.textContent = 'Sync failed';
+        if (notify) showToast('Could not sync Drive URL. Check Web App access.');
+      }
+    }
+
+    // =========================================================================
+    // 2. HELPERS, WISHES & SLIDESHOW STATE
+    // =========================================================================
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    const wishes = [
+      'May this year bring endless joy and bright memories.',
+      'Wishing you peace, laughter, and unforgettable moments.',
+      'Here’s to new beginnings and shining opportunities.',
+      'May every day sparkle with hope and kindness.',
+      'Cheers to friendship, growth, and shared adventures.',
+      'Wishing SMTE 5/9 a year full of success and smiles.',
+      'May your dreams take flight under the winter stars.',
+      'Sending warm wishes for a wonderful year ahead.',
+      'May curiosity and courage light every step you take.',
+      'Here’s to brighter days and cherished memories together.',
+      'May good health and happiness follow you everywhere.',
+      'Every ending opens a door to a magical new chapter.',
+      'Wishing you harmony, strength, and endless inspiration.',
+      'May your heart stay light and your future stay bright.',
+      'Cheers to learning, laughing, and growing together.',
+      'May this new year exceed all your greatest hopes.',
+      'Wishing you silver skies and golden moments all year long.',
+      'May every small step lead to something extraordinary.',
+      'Here’s to making this year the best one yet.',
+      'May love, warmth, and joy surround you always.',
+      'Keep shining bright—the best is yet to come.',
+      'Wishing you calm nights, sunny mornings, and happy days.',
+      'May every challenge turn into a proud achievement.',
+      'Cheers to a fresh start filled with promise and grace.',
+      'May laughter echo through every season of this year.',
+      'Wishing you boundless energy and bold new dreams.',
+      'May you always find reasons to celebrate the little things.',
+      'Here’s to unforgettable memories with the best classmates.',
+      'May starlight guide your path throughout the coming year.',
+      'Happy New Year—may your story shine brighter than ever.'
+    ];
+
+    let wishQueue = shuffle(wishes);
+    let lastWish = '';
+    function nextWish() {
+      if (wishQueue.length === 0) {
+        wishQueue = shuffle(wishes);
+        if (wishQueue[0] === lastWish && wishQueue.length > 1) {
+          [wishQueue[0], wishQueue[1]] = [wishQueue[1], wishQueue[0]];
+        }
+      }
+      lastWish = wishQueue.shift();
+      return lastWish;
+    }
+
+    // DOM Elements
+    const wallGrid = document.getElementById('wall-grid');
+    const spotlightCard = document.getElementById('spotlight-card');
+    const spotlightImg = document.getElementById('spotlight-media-img');
+    const spotlightVideo = document.getElementById('spotlight-media-video');
+    const wishEl = document.getElementById('wish-text');
+    const counterEl = document.getElementById('counter');
+    const progressBar = document.getElementById('progress-bar');
+    const iconPlay = document.getElementById('icon-play');
+    const toastEl = document.getElementById('toast');
+    const controlsWrapper = document.getElementById('controls-wrapper');
+    const settingsPopover = document.getElementById('settings-popover');
+
+    // Slideshow State
+    let tileEls = [];
+    let slideQueue = [];
+    let currentIndex = 0;
+    let isPlaying = true;
+    let isSwitching = false;
+    let isReturning = false;
+    let isCurrentVideo = false;
+    let activeMediaEl = spotlightImg;
+    let slideDuration = 5000;
+    let progressStart = performance.now();
+    let elapsedPaused = 0;
+    let returnTimer = null;
+    let nextTimer = null;
+    let idleTimer = null;
+    const speedPresets = [2, 4, 5, 6, 10, 15];
+    const kbClasses = ['kb-zoom-in', 'kb-zoom-out', 'kb-pan-left', 'kb-pan-right'];
+
+    function clearSlideTimers() {
+      clearTimeout(returnTimer);
+      clearTimeout(nextTimer);
+    }
+
+    function nextRandomIndex() {
+      if (slideQueue.length === 0) {
+        slideQueue = shuffle(slides.map((_, i) => i));
+        if (slideQueue[0] === currentIndex && slideQueue.length > 1) {
+          [slideQueue[0], slideQueue[1]] = [slideQueue[1], slideQueue[0]];
+        }
+      }
+      return slideQueue.shift();
+    }
+
+    function clearKenBurns(el) {
+      if (!el) return;
+      el.classList.remove(...kbClasses);
+      el.style.animationPlayState = 'running';
+    }
+
+    function applyKenBurns(el) {
+      if (!el) return;
+      clearKenBurns(el);
+      void el.offsetWidth;
+      const cls = kbClasses[Math.floor(Math.random() * kbClasses.length)];
+      el.classList.add(cls);
+      el.style.animationPlayState = isPlaying ? 'running' : 'paused';
+    }
+
+    function createFilmTile(slide, slideIdx, frameNum) {
+      const tile = document.createElement('div');
+      tile.className = 'wall-tile';
+
+      if (slide.type === 'video') {
+        const vid = document.createElement('video');
+        vid.src = slide.thumbUrls[0];
+        vid.muted = true;
+        vid.playsInline = true;
+        vid.preload = 'metadata';
+        tile.appendChild(vid);
+      } else {
+        const img = document.createElement('img');
+        img.alt = '';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        let attempt = 0;
+        const tryUrl = () => {
+          if (attempt < slide.thumbUrls.length) {
+            img.src = slide.thumbUrls[attempt++];
+          }
+        };
+        img.onerror = tryUrl;
+        tryUrl();
+        tile.appendChild(img);
+      }
+
+      const meta = document.createElement('div');
+      meta.className = 'film-meta';
+      meta.innerHTML = `<span>SMTE 400</span><span>${String(frameNum).padStart(2, '0')}A</span>`;
+      tile.appendChild(meta);
+
+      tile.dataset.slideIndex = String(slideIdx);
+      return tile;
+    }
+
+    function buildWallGrid() {
+      wallGrid.innerHTML = '';
+      tileEls = new Array(slides.length);
+
+      const rowCount = 5;
+      // จำกัดรูปบนแถบฟิล์มพื้นหลังไม่เกินแถวละ 10 รูป เพื่อป้องกันหน้าเว็บค้างเมื่อมีรูปใน Drive เยอะ
+      const MAX_TILES_PER_ROW = 10;
+      const rows = Array.from({ length: rowCount }, () => []);
+      slides.forEach((slide, idx) => {
+        const targetRow = idx % rowCount;
+        if (rows[targetRow].length < MAX_TILES_PER_ROW) {
+          rows[targetRow].push({ slide, idx });
+        }
+      });
+
+      rows.forEach((items, rIdx) => {
+        if (!items.length) return;
+        const row = document.createElement('div');
+        row.className = 'film-row';
+        if (rIdx % 2 === 1) row.classList.add('reverse');
+        if (rIdx === 2 || rIdx === 4) row.classList.add('slow');
+
+        const track = document.createElement('div');
+        track.className = 'film-track';
+
+        // Repeat tiles enough to fill wide screens seamlessly, then duplicate for infinite loop
+        const minPerHalf = 8;
+        const halfItems = [];
+        while (halfItems.length < minPerHalf) {
+          halfItems.push(...items);
+        }
+
+        halfItems.forEach(({ slide, idx }) => {
+          const tile = createFilmTile(slide, idx, (idx % 36) + 1);
+          if (!tileEls[idx]) tileEls[idx] = tile;
+          track.appendChild(tile);
+        });
+
+        // Duplicate second half for smooth -50% infinite marquee loop
+        halfItems.forEach(({ slide, idx }) => {
+          const clone = createFilmTile(slide, idx, (idx % 36) + 1);
+          track.appendChild(clone);
+        });
+
+        row.appendChild(track);
+        wallGrid.appendChild(row);
+      });
+    }
+
+    function resetIdle() {
+      controlsWrapper.classList.remove('idle');
+      clearTimeout(idleTimer);
+      if (!settingsPopover.classList.contains('closed')) return;
+      idleTimer = setTimeout(() => {
+        controlsWrapper.classList.add('idle');
+      }, 3200);
+    }
+
+    window.addEventListener('mousemove', resetIdle);
+    window.addEventListener('touchstart', resetIdle, { passive: true });
+
+    function toggleSettings(forceClose = false) {
+      const isClosed = settingsPopover.classList.contains('closed');
+      if (forceClose || !isClosed) {
+        settingsPopover.classList.add('closed');
+        controlsWrapper.classList.remove('settings-open');
+        resetIdle();
+      } else {
+        settingsPopover.classList.remove('closed');
+        controlsWrapper.classList.add('settings-open');
+        controlsWrapper.classList.remove('idle');
+        clearTimeout(idleTimer);
+      }
+    }
+
+    function togglePlay() {
+      const now = performance.now();
+      isPlaying = !isPlaying;
+      if (isPlaying) {
+        progressStart = now;
+        activeMediaEl.style.animationPlayState = 'running';
+        if (isCurrentVideo) activeMediaEl.play().catch(() => {});
+        iconPlay.setAttribute('data-lucide', 'pause');
+        showToast('Slideshow playing');
+      } else {
+        elapsedPaused += now - progressStart;
+        activeMediaEl.style.animationPlayState = 'paused';
+        if (isCurrentVideo) activeMediaEl.pause();
+        iconPlay.setAttribute('data-lucide', 'play');
+        showToast('Slideshow paused');
+      }
+      lucide.createIcons();
+    }
+
+    document.getElementById('btn-prev').addEventListener('click', (e) => {
+      e.stopPropagation();
+      showSlide(currentIndex - 1);
+    });
+    document.getElementById('btn-next').addEventListener('click', (e) => {
+      e.stopPropagation();
+      showSlide(nextRandomIndex());
+    });
+    document.getElementById('btn-play').addEventListener('click', (e) => {
+      e.stopPropagation();
+      togglePlay();
+    });
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.style.opacity = '1';
+      clearTimeout(toastEl._t);
+      toastEl._t = setTimeout(() => (toastEl.style.opacity = '0'), 2200);
+    }
+
+    function updateWish() {
+      wishEl.classList.add('wish-out');
+      setTimeout(() => {
+        wishEl.textContent = `“${nextWish()}”`;
+        wishEl.classList.remove('wish-out');
+      }, 420);
+    }
+
+    function getTileRect(idx) {
+      const tile = tileEls[idx];
+      if (!tile) {
+        return {
+          left: window.innerWidth / 2 - 60,
+          top: window.innerHeight / 2 - 45,
+          width: 120,
+          height: 90
+        };
+      }
+      const r = tile.getBoundingClientRect();
+      return { left: r.left, top: r.top, width: r.width, height: r.height };
+    }
+
+    function placeSpotlightAtRect(rect, radius = '10px') {
+      spotlightCard.style.left = `${rect.left}px`;
+      spotlightCard.style.top = `${rect.top}px`;
+      spotlightCard.style.width = `${rect.width}px`;
+      spotlightCard.style.height = `${rect.height}px`;
+      spotlightCard.style.borderRadius = radius;
+    }
+
+    function zoomSpotlightToCenter() {
+      const padX = Math.max(16, window.innerWidth * 0.04);
+      const padY = Math.max(16, window.innerHeight * 0.04);
+      const targetW = window.innerWidth - padX * 2;
+      const targetH = window.innerHeight - padY * 2;
+      placeSpotlightAtRect(
+        { left: padX, top: padY, width: targetW, height: targetH },
+        '20px'
+      );
+      spotlightCard.classList.add('expanded');
+    }
+
+    function returnToTileAndNext(targetIdx) {
+      if (isReturning || isSwitching) return;
+      isReturning = true;
+
+      const tile = tileEls[currentIndex];
+      const rect = getTileRect(currentIndex);
+
+      if (isCurrentVideo) spotlightVideo.pause();
+      clearKenBurns(activeMediaEl);
+
+      spotlightCard.classList.add('animating');
+      spotlightCard.classList.remove('expanded');
+      placeSpotlightAtRect(rect, '10px');
+
+      returnTimer = setTimeout(() => {
+        if (tile) tile.classList.remove('tile-out');
+        spotlightCard.style.opacity = '0';
+        isReturning = false;
+        if (isPlaying) {
+          nextTimer = setTimeout(() => {
+            showSlide(targetIdx !== undefined ? targetIdx : nextRandomIndex());
+          }, 180);
+        }
+      }, 920);
+    }
+
+    function showSlide(targetIdx, isInitial = false, attempts = 0) {
+      if (slides.length === 0) return;
+      if (attempts >= slides.length) {
+        isSwitching = false;
+        isReturning = false;
+        showToast('Could not load Drive images. Try adding local photos.');
+        return;
+      }
+
+      clearSlideTimers();
+      isReturning = false;
+      isSwitching = true;
+
+      // Clear previous tile highlight
+      tileEls.forEach((t) => t && t.classList.remove('tile-out'));
+
+      const idx = (targetIdx + slides.length) % slides.length;
+      const slide = slides[idx];
+      const originRect = getTileRect(idx);
+      const originTile = tileEls[idx];
+
+      function launchZoom() {
+        currentIndex = idx;
+        counterEl.textContent = `${currentIndex + 1} / ${slides.length}`;
+        if (!isInitial) updateWish();
+
+        // Step 1: snap card cleanly onto its source tile on the wall
+        spotlightCard.classList.remove('animating', 'expanded');
+        clearKenBurns(activeMediaEl);
+        placeSpotlightAtRect(originRect, '10px');
+        spotlightCard.style.opacity = '1';
+        void spotlightCard.offsetWidth; // force reflow
+
+        if (originTile) originTile.classList.add('tile-out');
+
+        // Step 2: smoothly zoom out from the wall to fill the screen
+        requestAnimationFrame(() => {
+          spotlightCard.classList.add('animating');
+          zoomSpotlightToCenter();
+          applyKenBurns(activeMediaEl);
+        });
+
+        resetProgress();
+        isSwitching = false;
+      }
+
+      // Video slide support
+      if (slide.type === 'video') {
+        spotlightImg.classList.remove('visible');
+        spotlightVideo.classList.add('visible');
+        spotlightVideo.src = slide.urls[0];
+        spotlightVideo.currentTime = 0;
+
+        spotlightVideo.onloadeddata = () => {
+          activeMediaEl = spotlightVideo;
+          isCurrentVideo = true;
+          launchZoom();
+          if (isPlaying) spotlightVideo.play().catch(() => {});
+        };
+
+        spotlightVideo.onended = () => {
+          if (isPlaying) returnToTileAndNext(nextRandomIndex());
+        };
+
+        spotlightVideo.onerror = () => {
+          isSwitching = false;
+          showSlide(idx + 1, isInitial, attempts + 1);
+        };
+        return;
+      }
+
+      // Image slide with 3-tier Google Drive URL fallback + timeout guard
+      function attemptLoad(urlIndex) {
+        const url = slide.urls[urlIndex];
+        const loader = new Image();
+        let settled = false;
+
+        const failNext = () => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(loadTimeout);
+          if (urlIndex + 1 < slide.urls.length) {
+            attemptLoad(urlIndex + 1);
+          } else {
+            isSwitching = false;
+            showSlide(idx + 1, isInitial, attempts + 1);
+          }
+        };
+
+        const loadTimeout = setTimeout(failNext, 8000);
+
+        loader.onload = () => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(loadTimeout);
+          spotlightVideo.pause();
+          spotlightVideo.classList.remove('visible');
+          spotlightImg.classList.add('visible');
+          spotlightImg.src = url;
+          activeMediaEl = spotlightImg;
+          isCurrentVideo = false;
+          launchZoom();
+        };
+        loader.onerror = failNext;
+        loader.src = url;
+      }
+
+      attemptLoad(0);
+    }
+
+    function resetProgress() {
+      progressStart = performance.now();
+      elapsedPaused = 0;
+      progressBar.style.transform = 'scaleX(0)';
+    }
+
+    function tickProgress(now) {
+      if (isPlaying && !isReturning && !isSwitching) {
+        if (isCurrentVideo && activeMediaEl.duration > 0) {
+          const pct = Math.min(activeMediaEl.currentTime / activeMediaEl.duration, 1);
+          progressBar.style.transform = `scaleX(${pct})`;
+        } else if (!isCurrentVideo) {
+          const elapsed = now - progressStart + elapsedPaused;
+          const pct = Math.min(elapsed / slideDuration, 1);
+          progressBar.style.transform = `scaleX(${pct})`;
+          if (elapsed >= slideDuration) {
+            returnToTileAndNext(nextRandomIndex());
+          }
+        }
+      }
+      requestAnimationFrame(tickProgress);
+    }
+
+    function setSlideSpeed(seconds, showFeedback = true) {
+      const clamped = Math.max(1, Math.min(20, Math.round(seconds * 2) / 2));
+      const newDuration = clamped * 1000;
+
+      // Preserve relative progress so switching speed doesn't jump awkwardly
+      const now = performance.now();
+      const currentElapsed = isPlaying ? (now - progressStart + elapsedPaused) : elapsedPaused;
+      const ratio = Math.min(currentElapsed / slideDuration, 0.99);
+
+      slideDuration = newDuration;
+      elapsedPaused = ratio * slideDuration;
+      progressStart = now;
+
+      // Sync Ken Burns animation duration naturally with slide duration
+      const kbSeconds = Math.max(2.5, clamped * 1.45).toFixed(2);
+      document.documentElement.style.setProperty('--kb-duration', `${kbSeconds}s`);
+
+      // Sync UI labels & slider
+      const formatted = clamped.toFixed(1) + 's';
+      document.getElementById('val-speed').textContent = `${formatted} / slide`;
+      document.getElementById('btn-speed-pill').textContent = formatted;
+      document.getElementById('slider-speed').value = clamped;
+
+      // Highlight matching preset chip
+      document.querySelectorAll('.preset-chip').forEach((chip) => {
+        chip.classList.toggle('active', Number(chip.dataset.speed) === clamped);
+      });
+
+      if (showFeedback) {
+        showToast(`Speed: ${formatted} per slide`);
+      }
+    }
+
+    document.getElementById('btn-settings').addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleSettings();
+    });
+    document.getElementById('btn-close-settings').addEventListener('click', () => toggleSettings(true));
+    settingsPopover.addEventListener('click', (e) => e.stopPropagation());
+
+    document.getElementById('btn-sync-drive').addEventListener('click', () => {
+      const url = document.getElementById('input-script-url').value;
+      syncDriveFromAppsScript(url, true);
+    });
+    document.getElementById('slider-speed').addEventListener('input', (e) => {
+      setSlideSpeed(Number(e.target.value), false);
+    });
+    document.querySelectorAll('.preset-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        setSlideSpeed(Number(chip.dataset.speed), true);
+      });
+    });
+    document.getElementById('btn-speed-slower').addEventListener('click', (e) => {
+      e.stopPropagation();
+      setSlideSpeed(slideDuration / 1000 + 1, true);
+    });
+    document.getElementById('btn-speed-faster').addEventListener('click', (e) => {
+      e.stopPropagation();
+      setSlideSpeed(slideDuration / 1000 - 1, true);
+    });
+    document.getElementById('btn-speed-pill').addEventListener('click', (e) => {
+      e.stopPropagation();
+      const cur = slideDuration / 1000;
+      const next = speedPresets.find((p) => p > cur + 0.01) ?? speedPresets[0];
+      setSlideSpeed(next, true);
+    });
+
+    // Slider: Photo Opacity (0% - 100%, default 72%)
+    document.getElementById('slider-opacity').addEventListener('input', (e) => {
+      const v = Number(e.target.value);
+      document.getElementById('val-opacity').textContent = `${v}%`;
+      document.documentElement.style.setProperty('--bg-photo-opacity', (v / 100).toFixed(2));
+    });
+
+    // Slider: Photo Brightness (50% - 150%, default 105%)
+    document.getElementById('slider-brightness').addEventListener('input', (e) => {
+      const v = Number(e.target.value);
+      document.getElementById('val-brightness').textContent = `${v}%`;
+      document.documentElement.style.setProperty('--bg-photo-brightness', (v / 100).toFixed(2));
+    });
+
+    // Slider: Photo Blur (0px - 10px, default 1px)
+    document.getElementById('slider-blur').addEventListener('input', (e) => {
+      const v = Number(e.target.value);
+      document.getElementById('val-blur').textContent = `${v}px`;
+      document.documentElement.style.setProperty('--bg-photo-blur', `${v}px`);
+    });
+
+    // Slider: Overlay Darkness (0% - 80%, default 28%)
+    document.getElementById('slider-darkness').addEventListener('input', (e) => {
+      const v = Number(e.target.value);
+      document.getElementById('val-darkness').textContent = `${v}%`;
+      document.documentElement.style.setProperty('--overlay-darkness', (v / 100).toFixed(2));
+    });
+
+    // Fullscreen
+    document.getElementById('btn-fullscreen').addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.();
+        document.getElementById('icon-fs').setAttribute('data-lucide', 'minimize');
+      } else {
+        document.exitFullscreen?.();
+        document.getElementById('icon-fs').setAttribute('data-lucide', 'maximize');
+      }
+      lucide.createIcons();
+    });
+    // Local Photo & Video Upload
+    document.getElementById('local-file-input').addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      const startIdx = slides.length;
+      files.forEach((f) => {
+        const url = URL.createObjectURL(f);
+        const isVideo = f.type.startsWith('video/');
+        slides.push({ urls: [url], thumbUrls: [url], isLocal: true, type: isVideo ? 'video' : 'image' });
+      });
+      buildWallGrid();
+      slideQueue = shuffle(slides.map((_, i) => i));
+      showSlide(startIdx);
+      showToast(`Added ${files.length} local file(s)`);
+      e.target.value = '';
+    });
+
+    // Keyboard shortcuts
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'ArrowRight') showSlide(nextRandomIndex());
+      else if (e.code === 'ArrowLeft') showSlide(currentIndex - 1);
+      else if (e.code === 'Space') {
+        e.preventDefault();
+        togglePlay();
+      } else if (e.key === '-' || e.key === '[') {
+        setSlideSpeed(slideDuration / 1000 + 1, true);
+      } else if (e.key === '+' || e.key === '=' || e.key === ']') {
+        setSlideSpeed(slideDuration / 1000 - 1, true);
+      } else if (e.key.toLowerCase() === 'f') {
+        document.getElementById('btn-fullscreen').click();
+      }
+    });
+
+    // =========================================================================
+    // 5. ATMOSPHERIC CANVAS: STARS, SHOOTING STARS, SNOW, FIREWORKS, CONFETTI
+    // =========================================================================
+    const canvas = document.getElementById('fx-canvas');
+    const ctx = canvas.getContext('2d');
+    let W = (canvas.width = window.innerWidth);
+    let H = (canvas.height = window.innerHeight);
+
+    let enableFireworks = true;
+    let enableConfetti = true;
+    let enableSnow = true;
+    let enableStars = true;
+
+    function updateToggle(btn, label, active) {
+      btn.textContent = `${label}: ${active ? 'ON' : 'OFF'}`;
+      btn.classList.toggle('bg-white/15', active);
+      btn.classList.toggle('border-sky-200/45', active);
+      btn.classList.toggle('text-white', active);
+      btn.classList.toggle('bg-white/5', !active);
+      btn.classList.toggle('border-white/10', !active);
+      btn.classList.toggle('text-slate-400', !active);
+    }
+
+    document.getElementById('toggle-fw').addEventListener('click', (e) => {
+      enableFireworks = !enableFireworks;
+      updateToggle(e.currentTarget, 'Fireworks', enableFireworks);
+    });
+    document.getElementById('toggle-confetti').addEventListener('click', (e) => {
+      enableConfetti = !enableConfetti;
+      updateToggle(e.currentTarget, 'Confetti', enableConfetti);
+    });
+    document.getElementById('toggle-snow').addEventListener('click', (e) => {
+      enableSnow = !enableSnow;
+      updateToggle(e.currentTarget, 'Snow', enableSnow);
+    });
+    document.getElementById('toggle-stars').addEventListener('click', (e) => {
+      enableStars = !enableStars;
+      updateToggle(e.currentTarget, 'Stars', enableStars);
+    });
+
+    window.addEventListener('resize', () => {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+      initStars();
+    });
+
+    let stars = [];
+    function initStars() {
+      const count = Math.min(140, Math.floor((W * H) / 11000));
+      stars = Array.from({ length: count }, () => ({
+        x: Math.random() * W,
+        y: Math.random() * H * 0.9,
+        r: Math.random() * 1.6 + 0.4,
+        alpha: Math.random() * 0.75 + 0.25,
+        speed: Math.random() * 0.02 + 0.008,
+        phase: Math.random() * Math.PI * 2
+      }));
+    }
+
+    const shootingStars = [];
+    function spawnShootingStar() {
+      shootingStars.push({
+        x: Math.random() * W * 0.7,
+        y: Math.random() * H * 0.35,
+        len: Math.random() * 110 + 70,
+        speed: Math.random() * 8 + 7,
+        alpha: 1,
+        angle: Math.PI / 6 + (Math.random() - 0.5) * 0.12
+      });
+    }
+
+    const snowflakes = Array.from({ length: 65 }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: Math.random() * 2.3 + 0.7,
+      vy: Math.random() * 0.7 + 0.25,
+      vx: (Math.random() - 0.5) * 0.35,
+      alpha: Math.random() * 0.55 + 0.25,
+      sway: Math.random() * Math.PI * 2
+    }));
+
+    const fwParticles = [];
+    const fwColors = ['#ffffff', '#e2e8f0', '#bae6fd', '#7dd3fc', '#fde68a', '#67e8f9'];
+
+    function launchFirework(x, y) {
+      const fx = x ?? W * (0.12 + Math.random() * 0.76);
+      const fy = y ?? H * (0.12 + Math.random() * 0.42);
+      const color = fwColors[Math.floor(Math.random() * fwColors.length)];
+      const count = 48 + Math.floor(Math.random() * 28);
+
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.12;
+        const speed = Math.random() * 3.8 + 1.1;
+        fwParticles.push({
+          x: fx,
+          y: fy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          decay: Math.random() * 0.015 + 0.01,
+          size: Math.random() * 2.1 + 0.9,
+          color
+        });
+      }
+    }
+
+    window.addEventListener('click', (e) => {
+      if (e.target.closest('#controls-wrapper')) return;
+      toggleSettings(true);
+      if (enableFireworks) {
+        launchFirework(e.clientX, e.clientY);
+      }
+    });
+
+    const confetti = [];
+    const confettiColors = ['#ffffff', '#e2e8f0', '#bae6fd', '#93c5fd', '#fde68a'];
+
+    function spawnConfetti(count = 1) {
+      for (let i = 0; i < count; i++) {
+        confetti.push({
+          x: Math.random() * W,
+          y: -14 - Math.random() * 40,
+          w: Math.random() * 6 + 3.5,
+          h: Math.random() * 3.5 + 2.5,
+          vx: (Math.random() - 0.5) * 1.4,
+          vy: Math.random() * 1.4 + 0.85,
+          rot: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.1,
+          alpha: 0.78,
+          color: confettiColors[Math.floor(Math.random() * confettiColors.length)]
+        });
+      }
+    }
+
+    let lastFW = 0;
+    let lastShoot = 0;
+
+    function animateFX(time) {
+      requestAnimationFrame(animateFX);
+      ctx.clearRect(0, 0, W, H);
+
+      // 1. Stars & Shooting Stars
+      if (enableStars) {
+        for (const s of stars) {
+          const twinkle = 0.4 + 0.6 * Math.sin(time * s.speed * 0.08 + s.phase);
+          ctx.fillStyle = `rgba(255, 255, 255, ${s.alpha * twinkle})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        if (time - lastShoot > 5200 + Math.random() * 4000) {
+          spawnShootingStar();
+          lastShoot = time;
+        }
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const st = shootingStars[i];
+          const dx = Math.cos(st.angle) * st.len;
+          const dy = Math.sin(st.angle) * st.len;
+          const grad = ctx.createLinearGradient(st.x, st.y, st.x - dx, st.y - dy);
+          grad.addColorStop(0, `rgba(255, 255, 255, ${st.alpha})`);
+          grad.addColorStop(1, 'rgba(224, 242, 254, 0)');
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.7;
+          ctx.beginPath();
+          ctx.moveTo(st.x, st.y);
+          ctx.lineTo(st.x - dx, st.y - dy);
+          ctx.stroke();
+
+          st.x += Math.cos(st.angle) * st.speed;
+          st.y += Math.sin(st.angle) * st.speed;
+          st.alpha -= 0.018;
+          if (st.alpha <= 0) shootingStars.splice(i, 1);
+        }
+      }
+
+      // 2. Falling Snow
+      if (enableSnow) {
+        for (const f of snowflakes) {
+          f.y += f.vy;
+          f.sway += 0.014;
+          f.x += f.vx + Math.sin(f.sway) * 0.22;
+          if (f.y > H + 10) {
+            f.y = -10;
+            f.x = Math.random() * W;
+          }
+          if (f.x > W + 10) f.x = -10;
+          if (f.x < -10) f.x = W + 10;
+
+          ctx.fillStyle = `rgba(240, 249, 255, ${f.alpha})`;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // 3. Fireworks
+      if (enableFireworks && time - lastFW > 3200 + Math.random() * 2000) {
+        launchFirework();
+        lastFW = time;
+      }
+      for (let i = fwParticles.length - 1; i >= 0; i--) {
+        const p = fwParticles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.045;
+        p.vx *= 0.985;
+        p.vy *= 0.985;
+        p.alpha -= p.decay;
+        if (p.alpha <= 0) {
+          fwParticles.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 4. Drifting Confetti
+      if (enableConfetti) {
+        if (confetti.length < 18 && Math.random() < 0.03) spawnConfetti(1);
+        for (let i = confetti.length - 1; i >= 0; i--) {
+          const c = confetti[i];
+          c.x += c.vx;
+          c.y += c.vy;
+          c.rot += c.rotSpeed;
+          if (c.y > H + 20) {
+            confetti.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.translate(c.x, c.y);
+          ctx.rotate(c.rot);
+          ctx.globalAlpha = c.alpha;
+          ctx.fillStyle = c.color;
+          ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+          ctx.restore();
+        }
+      }
+    }
+
+    // =========================================================================
+    // 6. INITIALIZE
+    // =========================================================================
+    window.addEventListener('load', () => {
+      lucide.createIcons();
+      initStars();
+      slides = shuffle(slides);
+      buildWallGrid();
+      slideQueue = shuffle(slides.map((_, i) => i));
+      setSlideSpeed(5, false);
+      wishEl.textContent = `“${nextWish()}”`;
+      showSlide(slideQueue.shift(), true);
+      resetProgress();
+      resetIdle();
+      requestAnimationFrame(tickProgress);
+      requestAnimationFrame(animateFX);
+
+      setTimeout(() => {
+        launchFirework(W * 0.24, H * 0.22);
+        launchFirework(W * 0.76, H * 0.26);
+        spawnConfetti(20);
+      }, 450);
+
+      // ดึงรายชื่อรูปภาพทั้งหมดอัตโนมัติถ้าเคยตั้งค่า Web App URL ไว้
+      const savedScriptUrl = DEFAULT_APPS_SCRIPT_URL || localStorage.getItem('smte_apps_script_url') || '';
+      if (savedScriptUrl) {
+        const inputEl = document.getElementById('input-script-url');
+        if (inputEl) inputEl.value = savedScriptUrl;
+        syncDriveFromAppsScript(savedScriptUrl, false);
+      }
+    });
+  </script>
+</body>
+</html>
